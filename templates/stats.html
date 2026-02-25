@@ -1,0 +1,33 @@
+﻿{% extends "base.html" %}
+{% block title %}Статистика{% endblock %}
+{% block content %}
+<h1>Рейтинг игроков</h1>
+<div class="card">
+    <h2 style="margin-bottom:15px; color:var(--accent);"> Топ-10</h2>
+    {% for p in top %}
+    <div class="leaderboard-row">
+        <div style="display:flex; align-items:center; gap:12px;">
+            <span class="rank">#{{ loop.index }}</span>
+            <span style="font-weight:500;">{{ p.first_name }} <small style="color:#666;">(Lvl {{ p.level }})</small></span>
+        </div>
+        <span style="font-weight:bold; color:var(--accent);">{{ p.xp }} XP</span>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="card" style="margin-top:25px;">
+    <h2 style="margin-bottom:15px;">Твоя статистика</h2>
+    <div class="leaderboard-row">
+        <span>Уровень</span>
+        <strong style="color:var(--accent); font-size:18px;">{{ user.level }}</strong>
+    </div>
+    <div class="leaderboard-row">
+        <span>Опыт (XP)</span>
+        <strong style="color:var(--accent); font-size:18px;">{{ user.xp }}</strong>
+    </div>
+    <div class="leaderboard-row">
+        <span>Баланс</span>
+        <strong style="color:var(--accent); font-size:18px;">{{ user.balance }} </strong>
+    </div>
+</div>
+{% endblock %}

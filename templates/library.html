@@ -1,0 +1,29 @@
+﻿{% extends "base.html" %}
+{% block title %}Библиотека{% endblock %}
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+    <h1>Библиотека</h1>
+    <div style="font-size:14px; color:var(--text-secondary);">Прочитано: {{ read_count }}/{{ total }}</div>
+</div>
+
+{% for cat, articles in categories.items() %}
+<div style="margin-bottom:25px;">
+    <h2 style="color:var(--accent); display:flex; align-items:center; gap:8px;">
+        <span></span> {{ cat }}
+    </h2>
+    {% for art in articles %}
+    <div class="card" onclick="openArticle({{ art.id }}, '{{ art.title }}', '{{ art.read_time }}', '{{ art.content|replace("'", "\\'")|replace('\n', '\\n') }}', {{ 'true' if art.is_read else 'false' }})" style="cursor:pointer;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+            <div style="font-weight:bold; font-size:16px; flex:1; margin-right:10px;">{{ art.title }}</div>
+            <span class="badge {{ 'read' if art.is_read else '' }}">
+                {{ '' if art.is_read else art.read_time }}
+            </span>
+        </div>
+        <div style="font-size:13px; color:var(--text-secondary); line-height:1.5;">
+            {{ art.content[:100] }}...
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endfor %}
+{% endblock %}

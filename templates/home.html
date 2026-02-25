@@ -1,0 +1,58 @@
+﻿{% extends "base.html" %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+    <h1>Привет, {{ user.first_name }}!</h1>
+    <div style="background:rgba(0,255,136,0.1); color:var(--accent); padding:8px 16px; border-radius:20px; font-weight:bold; font-size:14px;"> {{ user.balance }}</div>
+</div>
+
+<div class="stat-grid">
+    <div class="stat-box">
+        <span class="stat-val">{{ user.level }}</span>
+        <span class="stat-label">Уровень</span>
+    </div>
+    <div class="stat-box">
+        <span class="stat-val">{{ user.xp }}</span>
+        <span class="stat-label">XP</span>
+    </div>
+    <div class="stat-box">
+        <span class="stat-val">{{ user.streak }}</span>
+        <span class="stat-label">Серия (дн)</span>
+    </div>
+    <div class="stat-box">
+        <span class="stat-val"></span>
+        <span class="stat-label">В игре</span>
+    </div>
+</div>
+
+<div class="card" style="border-left: 4px solid var(--accent);">
+    <h2>Твой путь</h2>
+    <p style="color:var(--text-secondary); font-size:14px; margin-top:10px;">
+        Читай статьи из библиотеки, выполняй привычки и покупай бустеры в магазине. 
+        Твой прогресс сохраняется автоматически!
+    </p>
+</div>
+
+<h2 style="margin-top:25px; margin-bottom:15px;">Быстрый доступ</h2>
+<div class="card" onclick="location.href='/library'" style="cursor:pointer; display:flex; align-items:center; gap:15px;">
+    <div style="font-size:32px;"></div>
+    <div>
+        <div style="font-weight:bold; font-size:16px;">Библиотека</div>
+        <div style="font-size:12px; color:var(--text-secondary);">Читать статьи и получать XP</div>
+    </div>
+</div>
+<div class="card" onclick="location.href='/shop'" style="cursor:pointer; display:flex; align-items:center; gap:15px;">
+    <div style="font-size:32px;"></div>
+    <div>
+        <div style="font-weight:bold; font-size:16px;">Магазин</div>
+        <div style="font-size:12px; color:var(--text-secondary);">Тратить монеты на бустеры</div>
+    </div>
+</div>
+<div class="card" onclick="location.href='/stats'" style="cursor:pointer; display:flex; align-items:center; gap:15px;">
+    <div style="font-size:32px;"></div>
+    <div>
+        <div style="font-weight:bold; font-size:16px;">Рейтинг</div>
+        <div style="font-size:12px; color:var(--text-secondary);">Сравни себя с другими</div>
+    </div>
+</div>
+{% endblock %}
